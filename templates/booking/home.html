@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Booking</title>
+</head>
+<body>
+    <h1>🎬 Movie Ticket Booking</h1>
+
+    {% for movie in movies %}
+        <div style="border:1px solid black; padding:10px; margin:10px;">
+            <h3>{{ movie.name }}</h3>
+            <p>Available Tickets: {{ movie.available_tickets }}</p>
+            <p>Price: ₹{{ movie.price }}</p>
+
+            <form action="/book/{{ movie.id }}/" method="post">
+                {% csrf_token %}
+                <input type="number" name="count" placeholder="Enter tickets" required>
+                <button type="submit">Book</button>
+            </form>
+        </div>
+    {% endfor %}
+</body>
+</html>
